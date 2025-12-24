@@ -1,0 +1,107 @@
+body {
+  font-family: "Inter", sans-serif;
+  background: radial-gradient(circle at top, #fef7e0, #f5efe6 35%, #efe7df 70%);
+  min-height: 100vh;
+  color: #262626;
+}
+
+.bg-glass {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+}
+
+.navbar-brand {
+  font-family: "Playfair Display", serif;
+  font-size: 1.35rem;
+  color: #4a2f17 !important;
+}
+
+.brand-mark {
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f5c067, #d17a22);
+  color: #fff;
+  font-size: 1.2rem;
+}
+
+.hero-card {
+  background: linear-gradient(135deg, #fff9eb, #ffe8d6);
+  border: none;
+  border-radius: 18px;
+  padding: 2rem;
+  box-shadow: 0 15px 35px rgba(210, 125, 34, 0.15);
+}
+
+.hero-card h1 {
+  font-family: "Playfair Display", serif;
+  font-size: 2.2rem;
+  color: #4a2f17;
+}
+
+.pill-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(74, 47, 23, 0.1);
+  color: #4a2f17;
+  font-weight: 600;
+}
+
+.search-panel {
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 16px;
+  padding: 1.25rem;
+  box-shadow: 0 10px 30px rgba(41, 41, 41, 0.08);
+}
+
+.sloka-card {
+  border: none;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(68, 37, 9, 0.08);
+  height: 100%;
+  background: #fff;
+}
+
+.sloka-card .card-title {
+  font-weight: 600;
+  color: #4a2f17;
+}
+
+.sloka-card .sanskrit-text {
+  font-family: "Noto Serif", serif;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.truncate-col {
+  max-height: 4.5rem;
+  overflow: hidden;
+}
+
+.editor-card {
+  backdrop-filter: blur(6px);
+  border-radius: 20px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  box-shadow: 0 20px 45px rgba(30, 10, 2, 0.12);
+}
+
+textarea {
+  font-size: 0.95rem;
+  border-radius: 12px !important;
+  border: 1px solid rgba(38, 38, 38, 0.1) !important;
+}
+
+.auto-translate {
+  border-radius: 999px;
+}
+
+details {
+  cursor: pointer;
+}
+

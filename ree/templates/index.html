@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}Sloka Browser{% endblock %}
+
+{% block content %}
+  <section class="hero-card mb-4">
+    <div class="row g-4 align-items-center">
+      <div class="col-md-8">
+        <h1>Curate the wisdom of the Bhagwad Gita</h1>
+        <p class="text-secondary mb-0">
+          Search across the Sanskrit shlokas, refine Hindi and English meanings, and craft translations that resonate
+          with modern readers. Your updates are stored directly inside the CSV so nothing gets lost.
+        </p>
+      </div>
+      <div class="col-md-4 text-md-end d-flex d-md-block gap-2 flex-wrap justify-content-end">
+        <span class="pill-stat">
+          <small>Total verses</small>
+          <strong>{{ total_items }}</strong>
+        </span>
+        <span class="pill-stat bg-white">
+          <small>Page</small>
+          <strong>{{ page }}/{{ total_pages }}</strong>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <div class="search-panel mb-4">
+    <form class="row g-2 align-items-center" method="get">
+      <div class="col-sm-9">
+        <label class="form-label text-muted small mb-1" for="search-box">Search scripture or meaning</label>
+        <input
+          type="search"
+          id="search-box"
+          class="form-control form-control-lg"
+          name="q"
+          placeholder="Sanskrit, transliteration, Hindi or English"
+          value="{{ query }}"
+        />
+      </div>
+      <div class="col-sm-3 d-grid">
+        <label class="form-label text-muted small mb-1 invisible">Search</label>
+        <button type="submit" class="btn btn-lg btn-dark rounded-pill">Search shlokas</button>
+      </div>
+    </form>
+  </div>
+
+  {% if slokas %}
+    <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4 mb-4">
+      {% for sloka in slokas %}
+        <div class="col">
+          <div class="card sloka-card h-100">
+            <div class="card-body d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <div>
+                  <span class="badge bg-dark-subtle text-dark fw-semibold">Chapter {{ sloka.Chapter }}</span>
+                  <span class="badge text-bg-warning ms-1">Verse {{ sloka.Verse }}</span>
+                </div>
+                <small class="text-muted fw-semibold">{{ sloka.ID }}</small>
+              </div>
+              <h2 class="card-title mb-3">Sanskrit</h2>
+              <p class="sanskrit-text truncate-col">{{ sloka.Shloka }}</p>
+              <div class="mt-auto pt-3">
+                <a class="btn btn-outline-dark rounded-pill w-100" href="{{ url_for('sloka_detail', sloka_id=sloka.ID) }}">
+                  Edit & Translate
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <nav aria-label="Pagination" class="d-flex justify-content-center">
+      <ul class="pagination pagination-lg shadow-sm rounded-pill">
+        <li class="page-item {% if page == 1 %}disabled{% endif %}">
+          <a class="page-link rounded-pill-start" href="{{ url_for('index', page=page-1, q=query) }}">Previous</a>
+        </li>
+        <li class="page-item disabled">
+          <span class="page-link">Page {{ page }} / {{ total_pages }}</span>
+        </li>
+        <li class="page-item {% if page == total_pages %}disabled{% endif %}">
+          <a class="page-link rounded-pill-end" href="{{ url_for('index', page=page+1, q=query) }}">Next</a>
+        </li>
+      </ul>
+    </nav>
+  {% else %}
+    <div class="alert alert-info shadow-sm rounded-4">
+      No results found. Try adjusting your search keywords.
+    </div>
+  {% endif %}
+{% endblock %}
+
